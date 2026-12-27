@@ -1,6 +1,34 @@
 """Практическая работа № 4. Вариант 19."""
 from random import randint
-import operations as ops
+
+
+
+def negative_indices(matrix):
+    """№ 3. Координаты отрицательных элементов."""
+    return [(i, j) for i, row in enumerate(matrix)
+            for j, value in enumerate(row) if value < 0]
+
+
+def odd_sum(matrix):
+    """№ 4. Сумма элементов с двумя нечётными индексами."""
+    return sum(sum(row[1::2]) for row in matrix[1::2])
+
+
+def best_row(matrix):
+    """№ 20. Индекс первой строки с максимальной суммой и её сумма."""
+    sums = [sum(row) for row in matrix]
+    largest = max(sums)
+    return sums.index(largest), largest
+
+
+def best_column(matrix):
+    """№ 21. Столбцы исходного массива становятся строками."""
+    return best_row(zip(*matrix))
+
+
+def positive_row_sum(matrix):
+    """№ 31. Сумма строк, где каждый элемент строго положителен."""
+    return sum(sum(row) for row in matrix if all(x > 0 for x in row))
 
 
 def choice(title, options):
@@ -68,18 +96,18 @@ def functions(matrix):
         if command == "е":
             return
         if command == "а":
-            print("Индексы:", ops.negative_indices(matrix) or "нет отрицательных элементов")
+            print("Индексы:", negative_indices(matrix) or "нет отрицательных элементов")
         elif command == "б":
-            print("Сумма:", ops.odd_sum(matrix))
+            print("Сумма:", odd_sum(matrix))
         elif command == "в":
-            index, total = ops.best_row(matrix)
+            index, total = best_row(matrix)
             print(f"Строка [{index}]: {matrix[index]}, сумма: {total}")
         elif command == "г":
-            index, total = ops.best_column(matrix)
+            index, total = best_column(matrix)
             column = [row[index] for row in matrix]
             print(f"Столбец [{index}]: {column}, сумма: {total}")
         else:
-            print("Сумма:", ops.positive_row_sum(matrix))
+            print("Сумма:", positive_row_sum(matrix))
         input("Назад — нажмите Enter ")
 
 
