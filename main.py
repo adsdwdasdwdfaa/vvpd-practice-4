@@ -81,3 +81,36 @@ def functions(matrix):
         else:
             print("Сумма:", ops.positive_row_sum(matrix))
         input("Назад — нажмите Enter ")
+
+
+def main():
+    size = matrix = None
+    while True:
+        command = choice("Матрицы • Вариант 19", MENU)
+        if command == "5":
+            return
+        if command == "1":
+            new_size = read_size()
+            if new_size != size:
+                matrix = None
+            size = new_size
+        elif command == "2":
+            if size is None:
+                print("Сначала задайте размер массива.")
+                continue
+            result = create_matrix(*size)
+            if result is not None:
+                matrix = result
+        elif matrix is None:
+            print("Сначала создайте массив.")
+        elif command == "3":
+            show_matrix(matrix)
+        else:
+            functions(matrix)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (EOFError, KeyboardInterrupt):
+        print("\nРабота завершена.")
