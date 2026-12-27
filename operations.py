@@ -22,3 +22,8 @@ def best_row(matrix):
 def best_column(matrix):
     """№ 21. Столбцы исходного массива становятся строками."""
     return best_row(zip(*matrix))
+
+
+def positive_row_sum(matrix):
+    """№ 31. Сумма строк, где каждый элемент строго положителен."""
+    return sum(sum(row) for row in matrix if all(x > 0 for x in row))
