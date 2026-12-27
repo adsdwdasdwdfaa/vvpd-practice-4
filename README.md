@@ -29,12 +29,3 @@
 | д · № 31 | Сумма элементов строк без нулей и отрицательных чисел | 9 |
 
 При равенстве сумм выбирается первый индекс. Если строго положительных строк нет, сумма равна нулю.
-
-## Проверка
-
-- Тесты — `python -m unittest -v`.
-- Контрольный пример в Bash или cmd — `python main.py < examples/demo.txt`.
-- В PowerShell — `cmd /c "python main.py < examples/demo.txt"` в терминале с UTF-8.
-- Граф — `git log --graph --oneline --decorate --all`.
-
-Ветка main содержит готовую версию. Ветки feature/* созданы от develop и объединены с ней через git merge --no-ff. Код вычислений находится в operations.py, диалог с пользователем — в main.py.
