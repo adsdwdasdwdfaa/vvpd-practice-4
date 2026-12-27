@@ -1,5 +1,6 @@
 """Практическая работа № 4. Вариант 19."""
 from random import randint
+import operations as ops
 
 
 def choice(title, options):
@@ -51,3 +52,32 @@ def show_matrix(matrix):
     width = max(len(str(x)) for row in matrix for x in row)
     for row in matrix:
         print(" ".join(str(x).rjust(width) for x in row))
+
+
+def functions(matrix):
+    options = {
+        "а": "Индексы отрицательных элементов",
+        "б": "Сумма элементов с двумя нечётными индексами",
+        "в": "Строка с наибольшей суммой",
+        "г": "Столбец с наибольшей суммой",
+        "д": "Сумма элементов строго положительных строк",
+        "е": "Назад",
+    }
+    while True:
+        command = choice("Функции (индексы с нуля)", options)
+        if command == "е":
+            return
+        if command == "а":
+            print("Индексы:", ops.negative_indices(matrix) or "нет отрицательных элементов")
+        elif command == "б":
+            print("Сумма:", ops.odd_sum(matrix))
+        elif command == "в":
+            index, total = ops.best_row(matrix)
+            print(f"Строка [{index}]: {matrix[index]}, сумма: {total}")
+        elif command == "г":
+            index, total = ops.best_column(matrix)
+            column = [row[index] for row in matrix]
+            print(f"Столбец [{index}]: {column}, сумма: {total}")
+        else:
+            print("Сумма:", ops.positive_row_sum(matrix))
+        input("Назад — нажмите Enter ")
