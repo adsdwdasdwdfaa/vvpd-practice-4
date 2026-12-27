@@ -17,3 +17,8 @@ def best_row(matrix):
     sums = [sum(row) for row in matrix]
     largest = max(sums)
     return sums.index(largest), largest
+
+
+def best_column(matrix):
+    """№ 21. Столбцы исходного массива становятся строками."""
+    return best_row(zip(*matrix))
