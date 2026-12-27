@@ -45,3 +45,9 @@ def create_matrix(height, width):
         return [[randint(0, 100) for _ in range(width)] for _ in range(height)]
     return [[integer(f"Элемент [{i}][{j}]: ") for j in range(width)]
             for i in range(height)]
+
+
+def show_matrix(matrix):
+    width = max(len(str(x)) for row in matrix for x in row)
+    for row in matrix:
+        print(" ".join(str(x).rjust(width) for x in row))
