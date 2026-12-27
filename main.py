@@ -15,3 +15,22 @@ def choice(title, options):
 
 MENU = {"1": "Ввод размера массива", "2": "Создание массива",
         "3": "Просмотр массива", "4": "Выполнение функций", "5": "Выход"}
+
+
+def integer(prompt, positive=False):
+    """Повторяет ввод при ошибке."""
+    while True:
+        try:
+            value = int(input(prompt))
+        except ValueError:
+            print("Введите целое число.")
+            continue
+        if not positive or value > 0:
+            return value
+        print("Размер должен быть положительным.")
+
+
+def read_size():
+    width = integer("Ширина (столбцы): ", True)
+    height = integer("Высота (строки): ", True)
+    return height, width
