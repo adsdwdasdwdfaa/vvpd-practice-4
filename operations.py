@@ -10,3 +10,10 @@ def negative_indices(matrix):
 def odd_sum(matrix):
     """№ 4. Сумма элементов с двумя нечётными индексами."""
     return sum(sum(row[1::2]) for row in matrix[1::2])
+
+
+def best_row(matrix):
+    """№ 20. Индекс первой строки с максимальной суммой и её сумма."""
+    sums = [sum(row) for row in matrix]
+    largest = max(sums)
+    return sums.index(largest), largest
