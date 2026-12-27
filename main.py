@@ -1,4 +1,5 @@
 """Практическая работа № 4. Вариант 19."""
+from random import randint
 
 
 def choice(title, options):
@@ -34,3 +35,13 @@ def read_size():
     width = integer("Ширина (столбцы): ", True)
     height = integer("Высота (строки): ", True)
     return height, width
+
+
+def create_matrix(height, width):
+    mode = choice("Создание", {"1": "Вручную", "2": "Автоматически", "3": "Назад"})
+    if mode == "3":
+        return None
+    if mode == "2":
+        return [[randint(0, 100) for _ in range(width)] for _ in range(height)]
+    return [[integer(f"Элемент [{i}][{j}]: ") for j in range(width)]
+            for i in range(height)]
